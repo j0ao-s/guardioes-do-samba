@@ -229,9 +229,9 @@ const fitas=[];const cores=[0x13853b,0xffffff,0x0b5a26];
 cores.forEach((c,k)=>{const g=new THREE.PlaneGeometry(14,.42,leve?90:160,1);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,side:THREE.DoubleSide,roughness:.5,metalness:.05}));
 m.position.set(0,-.3+(k-1)*.75,-1.6-k*.15);m.rotation.z=-.32;S.add(m);fitas.push({m,base:g.attributes.position.array.slice(),k})});
 /* paetês */
-const NP=leve?110:230,pa=new THREE.InstancedMesh(new THREE.CylinderGeometry(.11,.11,.018,24),new THREE.MeshPhongMaterial({shininess:160,specular:0xffffff,emissive:0x2a2a2a}),NP);
+const NP=leve?110:230,pa=new THREE.InstancedMesh(new THREE.CylinderGeometry(.11,.11,.018,24),new THREE.MeshPhongMaterial({shininess:90,specular:0x666666}),NP);
 const brilho=new THREE.PointLight(0xffffff,1.6,30);brilho.position.set(0,3,6);S.add(brilho);
-const pc=[new THREE.Color(0xffc81e),new THREE.Color(0xfff07a),new THREE.Color(0xff2a3c),new THREE.Color(0x22e36a),new THREE.Color(0xffffff),new THREE.Color(0x00c2ff)],ps=[];
+const pc=[0xffb800,0xff1f3d,0x00d94f,0xffffff,0x0091ff,0xff6a00].map(h=>new THREE.Color(h).convertSRGBToLinear()),ps=[];
 for(let i=0;i<NP;i++){ps.push({x:(Math.random()-.5)*12,y:(Math.random()-.5)*9,z:(Math.random()-.5)*5,v:.006+Math.random()*.014,r:Math.random()*6,w:.6+Math.random()*2,e:.7+Math.random()*.9});pa.setColorAt(i,pc[i%6])}
 S.add(pa);const ob=new THREE.Object3D();
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
