@@ -73,26 +73,51 @@ background-image:repeating-linear-gradient(45deg,#ffffff10 0 2px,transparent 2px
 .c1 .img{background:linear-gradient(160deg,#c8202b,#6d0d13)}.c2 .img{background:linear-gradient(160deg,#0f6b2f,#06301a)}.c3 .img{background:linear-gradient(160deg,#e0b228,#8a6a0c)}
 .card .img{background-blend-mode:overlay}
 /* enredo */
-.enredo{background:linear-gradient(170deg,#052a1a 0%,#04222d 60%,#031820 100%);color:var(--pena);position:relative;overflow:hidden}
-.enredo::before{content:"";position:absolute;inset:auto 0 0;height:140px;opacity:.18;background:repeating-radial-gradient(ellipse at 50% 120%,transparent 0 18px,#7fd6c2 19px 20px);pointer-events:none}
-.enr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:start;position:relative}
-.enr-l{position:sticky;top:96px}.enr-l h2{color:#fff}.enr-l p{color:#cfe0d6}
-@media(max-width:860px){.enr{grid-template-columns:1fr}.enr-l{position:static}}
-.player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:#ffffff10;border:1px solid #ffffff26;padding:16px;margin-top:20px}
-.play{width:62px;height:62px;border-radius:50%;border:0;background:var(--ouro);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px #e0b22855}
-.play svg{width:28px;height:28px;fill:#1d1600}.play:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pinfo b{display:block;font-size:16px}.pinfo span{font-size:13px;color:#a9c2b6}
-#prog{width:100%;margin:10px 0 2px;accent-color:var(--ouro);height:20px}
-.tempo{display:flex;justify-content:space-between;font-size:12px;color:#a9c2b6;font-variant-numeric:tabular-nums}
-.eq{display:flex;gap:3px;align-items:flex-end;height:28px}.eq i{width:4px;height:6px;background:var(--ouro);border-radius:2px}
-.player.on .eq i{animation:eq .7s ease-in-out infinite alternate}.player.on .eq i:nth-child(2){animation-delay:-.2s}.player.on .eq i:nth-child(3){animation-delay:-.45s}.player.on .eq i:nth-child(4){animation-delay:-.1s}.player.on .eq i:nth-child(5){animation-delay:-.35s}
-@keyframes eq{from{height:5px}to{height:28px}}
-@media(max-width:420px){.eq{display:none}.player{grid-template-columns:auto minmax(0,1fr)}}
-.leg{font-size:13px;color:#8fae9f!important;margin-top:10px}
-.letra{columns:2 260px;column-gap:36px}
-.estrofe{break-inside:avoid;margin:0 0 22px;font-weight:600;font-size:15px;line-height:1.75;letter-spacing:.01em;color:#e4eee8}
-.estrofe.refrao{color:var(--ouro);border-left:3px solid var(--ouro);padding-left:14px;font-weight:800}
-@media(prefers-reduced-motion:reduce){.player.on .eq i{animation:none;height:16px}}
+.enredo{position:relative;overflow:hidden;color:var(--pena);background:radial-gradient(ellipse at 80% 0%,#12402f 0,transparent 55%),linear-gradient(180deg,#041c14 0%,#03202a 55%,#021419 100%);padding:clamp(48px,6vw,80px) 0}
+#rio{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.enr{position:relative;max-width:980px}
+.enr-h{text-align:center}.enr-h .over{color:var(--ouro)}.enr-h h2{color:#fff;font-size:clamp(30px,4.6vw,52px)}
+.enr-h p{color:#c4d8cf;max-width:60ch;margin:0 auto}
+.kara{margin:clamp(22px,3vw,34px) auto 0;background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff1c;border-radius:4px;padding:16px 10px 6px;position:relative}
+.parte{display:flex;align-items:center;justify-content:center;gap:8px;font:800 13px Archivo;color:var(--ouro);min-height:22px}
+.parte i{width:8px;height:8px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 0 #e0b22888}
+.parte.on i{animation:pulse 1.2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 9px #e0b22800}100%{box-shadow:0 0 0 0 #e0b22800}}
+.kv{position:relative;height:clamp(250px,30vw,320px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.kl-list{position:absolute;left:0;right:0;top:0;transition:transform .55s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.kl{margin:0;padding:8px 14px;text-align:center;font:800 clamp(21px,3vw,32px)/1.25 Archivo;letter-spacing:-.005em;color:#ffffff59;transform:scale(.74);opacity:.55;transition:transform .45s,opacity .45s,color .45s;cursor:pointer;text-wrap:balance}
+.kl:hover{opacity:.85}
+.kl.cur{transform:scale(1);opacity:1}
+.kl.nx{opacity:.8}
+.kl.ref{color:#e0b22870}
+.kl .wd{display:inline-block;background:linear-gradient(90deg,var(--ouro) calc(var(--p,0)*100%),#ffffffd0 calc(var(--p,0)*100%));-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .2s}
+.kl.cur .wd.on{transform:translateY(-3px) scale(1.04)}
+.kl.cur.ref .wd{background:linear-gradient(90deg,#fff3b0 calc(var(--p,0)*100%),#e0b228 calc(var(--p,0)*100%));-webkit-background-clip:text;background-clip:text}
+.kl.gap{font-size:18px;color:#ffffff80;letter-spacing:.3em}
+.pbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:16px;background:#00000038;border:1px solid #ffffff1c;border-radius:4px;padding:14px 18px}
+.play{width:62px;height:62px;border-radius:50%;border:0;background:var(--ouro);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 26px #e0b22866;transition:transform .15s}
+.play:hover{transform:scale(1.06)}.play:focus-visible{outline:3px solid #fff;outline-offset:3px}.play svg{width:28px;height:28px;fill:#1d1600}
+.ptop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ptop b{font-size:15px}
+.tempo{font-size:13px;color:#a9c2b6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trk{position:relative;height:28px;margin:6px 0 4px;cursor:pointer;touch-action:none}
+.trk:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.segs,.fill{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px}
+.segs{background:#ffffff1f;overflow:hidden}.segs i{position:absolute;top:0;bottom:0}
+.segs i.r{background:#e0b2286b}.segs i.p{background:#3fbf8a5c}
+.fill{right:auto;width:0;background:linear-gradient(90deg,#ffe27a,var(--ouro))}
+.knob{position:absolute;top:6px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#94b3a5}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.leg .lr{background:#e0b228}.leg .lp{background:#3fbf8a}
+.full{margin-top:16px;border:1px solid #ffffff1c;border-radius:4px;background:#00000026}
+.full summary{cursor:pointer;padding:14px 18px;font-weight:800;color:var(--ouro);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+.full summary::after{content:"+";font-size:22px;line-height:1}.full[open] summary::after{content:"–"}
+.full summary::-webkit-details-marker{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;padding:4px 18px 20px}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+.lb h3{font:800 13px Archivo;color:#94b3a5;margin:14px 0 6px}.lb.ref h3{color:var(--ouro)}
+.ll{display:block;width:100%;text-align:left;background:none;border:0;color:#dce9e2;font:600 15px/1.5 Archivo;padding:4px 8px;margin:0 -8px;border-radius:3px;cursor:pointer}
+.lb.ref .ll{color:#f0cf62}.ll:hover,.ll:focus-visible{background:#ffffff14;outline:none}.ll.cur{background:#e0b22833;color:#fff}
+@media(max-width:600px){.pbar{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px}.play{width:54px;height:54px}.leg span:last-child{display:none}.kl{padding:6px 6px}}
+@media(prefers-reduced-motion:reduce){.kl-list,.kl{transition:none}.kl.cur .wd.on{transform:none}.parte.on i{animation:none}}
 /* bairro */
 .bairro{position:relative;color:#fff;min-height:520px;display:flex;align-items:flex-end;overflow:hidden;background:#0b3a1d}
 .bairro .bg{position:absolute;inset:-60px 0;background-size:cover;background-position:center;will-change:transform}
@@ -176,19 +201,19 @@ footer h3{color:var(--pena);font-size:16px}footer a{text-decoration:none;display
 <div class="quadro rv"><q>A caçulinha da Pedreira</q><small>Como a escola se apresenta desde o primeiro carnaval.</small></div>
 </div></section>
 
-<section class="sec enredo" id="enredo"><div class="w enr">
-<div class="enr-l rv"><span class="over" style="color:var(--ouro)">Samba-enredo 2027</span>
-<h2>Lendas, mistérios e magias de Moju</h2>
-<p>No carnaval de 2027, a Guardiões do Samba leva para a avenida as lendas, os mistérios e a fé de Moju: a Cobra Grande, Norato, a Iara e o Boto, os assombros da vila e a procissão do Espírito Santo.</p>
-<div class="player" id="player">
-<button class="play" id="play" aria-label="Tocar o samba-enredo"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M8 5v14l11-7z"/></svg></button>
-<div class="pinfo"><b>Samba-enredo 2027</b><span>G.R.E.S. Guardiões do Samba da Pedreira</span>
-<input type="range" id="prog" min="0" max="1000" value="0" aria-label="Posição da música"><div class="tempo"><span id="tAt">0:00</span><span id="tDur">5:42</span></div></div>
-<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<section class="enredo" id="enredo"><canvas id="rio" aria-hidden="true"></canvas><div class="w enr">
+<div class="enr-h rv"><span class="over">Samba-enredo 2027</span><h2>Lendas, mistérios e magias de Moju</h2>
+<p>A Cobra Grande, Norato, a Iara e o Boto, os assombros da vila e a procissão do Espírito Santo: é Moju que a Guardiões do Samba leva para a avenida. Aperte o play e cante junto.</p></div>
+<div class="kara rv" id="kara"><div class="parte" id="parte"><i></i><span>Aperte o play</span></div>
+<div class="kv" id="kv"><div class="kl-list" id="klist"></div></div></div>
+<div class="pbar rv" id="player">
+<button class="play" id="play" type="button" aria-label="Tocar o samba-enredo"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M8 5v14l11-7z"/></svg></button>
+<div class="pmid"><div class="ptop"><b>Samba-enredo 2027</b><span class="tempo"><span id="tAt">0:00</span> / <span id="tDur">5:42</span></span></div>
+<div class="trk" id="trk" role="slider" tabindex="0" aria-label="Posição da música" aria-valuemin="0" aria-valuemax="342" aria-valuenow="0"><div class="segs" id="segs"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+<div class="leg"><span><i class="lr"></i>Refrões</span><span><i class="lp"></i>Partes</span><span>Toque na barra ou numa linha para pular</span></div></div>
 <audio id="aud" preload="metadata" src="audio/samba-enredo-2027.mp3"></audio></div>
-<p class="leg">Refrões destacados em dourado.</p></div>
-<div class="letra rv"><p class="estrofe ">NO VERDE MANTO DA FLORESTA<br>UM RIO SERPENTEIA EM PROCISSÃO<br>A COBRA É GRANDE ADORMECE<br>SOB O OLHAR DE UM GUARDIÃO<br>É NORATO HERÓI DAS ÁGUAS<br>QUE A CANINANA FEZ CALAR<br>NO FEITIÇO DAS CORRENTEZAS<br>MIL ENCANTOS VÊM REVELAR<br>IARA ENTOA SEU CANTO NAS ÁGUAS<br>O BOTO ENFEITIÇA A MADRUGADA<br>NAS LENDAS QUE ATRAVESSAM GERAÇÕES<br>FLORESCEM ANTIGAS CIVILIZAÇÕES</p><p class="estrofe refrao">EU QUERO VER QUEM VAI TE DESPERTAR<br>SE ATÉ A LUA SE ESCONDE AO TE VER<br>SEGREDOS VÃO SE REVELAR<br>E O IMPOSSÍVEL SE CURVA AO SEU PODER</p><p class="estrofe ">A BRUMA DESCE SOBRE A VILA<br>SILENCIANDO O VELHO CASARÃO<br>UMA CARRUAGEM ROMPE UM BREU<br>TRAZENDO PRESSÁGIOS DE ASSOMBRAÇÃO<br>MATINTA ASSOBIA AO LONGE<br>VAMPIRA VAGA SEM PERDÃO<br>UM NAVIO FANTASMA EMERGE<br>DAS PROFUNDEZAS DA IMENSIDÃO<br>ATÉ QUE AURORA ANUNCIA<br>A CHAMA DIVINA DA DEVOÇÃO<br>ESPÍRITO SANTO LUZ QUE GUIA<br>NOSSA GENTE EM PROCISSÃO</p><p class="estrofe refrao">SOU GUARDIÃO SOU FILHO DESSE CHÃO<br>MEU MOJU HOJE É ENCANTO E TRADIÇÃO<br>A PEDREIRA VEM MOSTRAR O SEU VALOR<br>NAS ÁGUAS DA FÉ UM RIO DE AMOR</p></div>
-</div></section>
+<details class="full rv"><summary>Ver a letra completa</summary><div class="fgrid"><div class="lb "><h3>1ª parte</h3><button type="button" class="ll" data-k="a0">No verde manto da floresta</button><button type="button" class="ll" data-k="a1">Um rio serpenteia em procissão</button><button type="button" class="ll" data-k="a2">A cobra grande adormece</button><button type="button" class="ll" data-k="a3">Sob o olhar de um guardião</button><button type="button" class="ll" data-k="a4">É Norato herói das águas</button><button type="button" class="ll" data-k="a5">Que a Caninana fez calar</button><button type="button" class="ll" data-k="a6">No feitiço das correntezas</button><button type="button" class="ll" data-k="a7">Mil encantos vêm revelar</button><button type="button" class="ll" data-k="a8">Iara entoa seu canto nas águas</button><button type="button" class="ll" data-k="a9">O Boto enfeitiça a madrugada</button><button type="button" class="ll" data-k="a10">Nas lendas que atravessam gerações</button><button type="button" class="ll" data-k="a11">Florescem antigas civilizações</button></div><div class="lb ref"><h3>Refrão do meio</h3><button type="button" class="ll" data-k="m0">Eu quero ver quem vai te despertar</button><button type="button" class="ll" data-k="m1">Se até a lua se esconde ao te ver</button><button type="button" class="ll" data-k="m2">Segredos vão se revelar</button><button type="button" class="ll" data-k="m3">E o impossível se curva ao seu poder</button></div><div class="lb "><h3>2ª parte</h3><button type="button" class="ll" data-k="b0">A bruma desce sobre a vila</button><button type="button" class="ll" data-k="b1">Silenciando o velho casarão</button><button type="button" class="ll" data-k="b2">Uma carruagem rompe um breu</button><button type="button" class="ll" data-k="b3">Trazendo presságios de assombração</button><button type="button" class="ll" data-k="b4">Matinta assobia ao longe</button><button type="button" class="ll" data-k="b5">Vampira vaga sem perdão</button><button type="button" class="ll" data-k="b6">Um navio fantasma emerge</button><button type="button" class="ll" data-k="b7">Das profundezas da imensidão</button><button type="button" class="ll" data-k="b8">Até que Aurora anuncia</button><button type="button" class="ll" data-k="b9">A chama divina da devoção</button><button type="button" class="ll" data-k="b10">Espírito Santo luz que guia</button><button type="button" class="ll" data-k="b11">Nossa gente em procissão</button></div><div class="lb ref"><h3>Refrão principal</h3><button type="button" class="ll" data-k="p0">Sou guardião sou filho desse chão</button><button type="button" class="ll" data-k="p1">Meu Moju hoje é encanto e tradição</button><button type="button" class="ll" data-k="p2">A Pedreira vem mostrar o seu valor</button><button type="button" class="ll" data-k="p3">Nas águas da fé um rio de amor</button></div></div></details>
+</div><script type="application/json" id="kdata">{"ly": {"a": ["No verde manto da floresta", "Um rio serpenteia em procissão", "A cobra grande adormece", "Sob o olhar de um guardião", "É Norato herói das águas", "Que a Caninana fez calar", "No feitiço das correntezas", "Mil encantos vêm revelar", "Iara entoa seu canto nas águas", "O Boto enfeitiça a madrugada", "Nas lendas que atravessam gerações", "Florescem antigas civilizações"], "m": ["Eu quero ver quem vai te despertar", "Se até a lua se esconde ao te ver", "Segredos vão se revelar", "E o impossível se curva ao seu poder"], "b": ["A bruma desce sobre a vila", "Silenciando o velho casarão", "Uma carruagem rompe um breu", "Trazendo presságios de assombração", "Matinta assobia ao longe", "Vampira vaga sem perdão", "Um navio fantasma emerge", "Das profundezas da imensidão", "Até que Aurora anuncia", "A chama divina da devoção", "Espírito Santo luz que guia", "Nossa gente em procissão"], "p": ["Sou guardião sou filho desse chão", "Meu Moju hoje é encanto e tradição", "A Pedreira vem mostrar o seu valor", "Nas águas da fé um rio de amor"]}, "tl": [["m0", 3.12, 7.66], ["m1", 7.66, 12.16], ["m2", 12.16, 15.68], ["m3", 15.68, 21.6], ["p0", 37.7, 40.3], ["p1", 40.3, 43.82], ["p2", 43.82, 46.96], ["p3", 46.96, 49.6], ["p0", 50.84, 53.64], ["p1", 53.64, 56.28], ["p2", 56.28, 60.24], ["p3", 60.24, 63.1], ["a0", 63.26, 67.7], ["a1", 67.7, 71.06], ["a2", 71.06, 74.44], ["a3", 74.44, 77.4], ["a4", 77.4, 80.66], ["a5", 80.66, 83.2], ["a6", 83.2, 87.66], ["a7", 87.66, 91.38], ["a8", 91.38, 94.48], ["a9", 94.48, 97.6], ["a10", 97.6, 100.32], ["a11", 100.32, 103.3], ["m0", 104.1, 107.3], ["m1", 107.3, 111.37], ["m2", 111.37, 114.05], ["m3", 114.05, 116.77], ["m0", 116.77, 120.69], ["m1", 120.69, 124.75], ["m2", 124.75, 127.17], ["m3", 127.17, 130.9], ["b0", 130.9, 132.87], ["b1", 132.87, 136.67], ["b2", 136.67, 139.43], ["b3", 139.43, 142.69], ["b4", 142.69, 145.69], ["b5", 145.69, 149.17], ["b6", 149.17, 152.43], ["b7", 152.43, 156.07], ["b8", 156.07, 159.09], ["b9", 159.09, 162.6], ["b10", 162.6, 165.98], ["b11", 165.98, 168.9], ["p0", 169.1, 172.08], ["p1", 172.08, 174.96], ["p2", 174.96, 178.84], ["p3", 178.84, 181.32], ["p0", 181.32, 185.36], ["p1", 185.36, 187.6], ["a0", 194.4, 199.55], ["a1", 199.55, 203.05], ["a2", 203.05, 206.17], ["a3", 206.17, 208.91], ["a4", 208.91, 212.41], ["a5", 212.41, 214.97], ["a6", 214.97, 219.49], ["a7", 219.49, 221.87], ["a8", 221.87, 226.29], ["a9", 226.29, 229.35], ["a10", 229.35, 231.25], ["a11", 231.25, 235.6], ["m0", 235.9, 238.99], ["m1", 238.99, 242.69], ["m2", 242.69, 245.75], ["m3", 245.75, 248.07], ["m0", 248.07, 252.81], ["m1", 252.81, 256.21], ["m2", 256.21, 259.03], ["m3", 259.03, 261.67], ["b0", 261.67, 264.77], ["b1", 264.77, 268.35], ["b2", 268.35, 271.17], ["b3", 271.17, 273.77], ["b4", 273.77, 277.2], ["b5", 277.2, 281.22], ["b6", 281.22, 283.66], ["b7", 283.66, 287.94], ["b8", 287.94, 290.96], ["b9", 290.96, 294.68], ["b10", 294.68, 297.76], ["b11", 297.76, 300.36], ["p0", 300.36, 303.14], ["p1", 303.14, 305.67], ["p2", 305.67, 310.15], ["p3", 310.15, 313.67], ["p0", 313.67, 316.83], ["p1", 316.83, 320.25], ["p2", 320.25, 323.49], ["p3", 323.49, 326.6]]}</script></section>
 
 <section class="bairro" id="bairro"><div class="bg" id="bgBairro" style="background-image:url(img/bairro.jpg)"></div><div class="w rv">
 <span class="over" style="color:var(--ouro)">O bairro</span><h2>Pedreira, o bairro do samba e do amor</h2>
@@ -233,14 +258,61 @@ const abrir=()=>{if(cur.classList.contains('abre'))return;cur.classList.add('abr
 cur.addEventListener('click',abrir);setTimeout(abrir,reduz?0:1500);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const aud=document.getElementById('aud');if(aud){const pl=document.getElementById('player'),bt=document.getElementById('play'),ico=document.getElementById('ico'),pr=document.getElementById('prog'),ta=document.getElementById('tAt'),td=document.getElementById('tDur');
+const aud=document.getElementById('aud');if(aud){
+const K=JSON.parse(document.getElementById('kdata').textContent),LY=K.ly,TL=K.tl,DUR=342;
+const txt=k=>LY[k[0]][+k.slice(1)],isR=k=>k[0]==='m'||k[0]==='p';
+const NOME={a:'1ª parte',m:'Refrão do meio',b:'2ª parte',p:'Refrão principal'};
+const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('klist'),kv=document.getElementById('kv'),parte=document.getElementById('parte'),pl=document.getElementById('player');
+list.innerHTML=TL.map((e,i)=>'<p class="kl'+(isR(e[0])?' ref':'')+'" data-i="'+i+'">'+txt(e[0]).split(' ').map(w=>'<span class="wd">'+esc(w)+'</span>').join(' ')+'</p>').join('');
+const els=[...list.children],words=els.map(el=>{const ws=[...el.querySelectorAll('.wd')];let tot=0;const c=ws.map(w=>{const a=tot;tot+=w.textContent.length+1;return a});return{ws,c,tot}});
+document.getElementById('segs').innerHTML=(()=>{let o='',i=0;while(i<TL.length){const p=TL[i][0][0];let j=i;while(j+1<TL.length&&TL[j+1][0][0]===p&&TL[j+1][1]-TL[j][2]<3)j++;o+='<i class="'+(isR(TL[i][0])?'r':'p')+'" style="left:'+(TL[i][1]/DUR*100)+'%;width:'+((TL[j][2]-TL[i][1])/DUR*100)+'%"></i>';i=j+1}return o})();
 const fm=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-const st=on=>{pl.classList.toggle('on',on);ico.setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');bt.setAttribute('aria-label',on?'Pausar o samba-enredo':'Tocar o samba-enredo')};
-bt.addEventListener('click',()=>{if(aud.paused){aud.play().catch(()=>{})}else aud.pause()});
+const bt=document.getElementById('play'),ico=document.getElementById('ico'),ta=document.getElementById('tAt'),td=document.getElementById('tDur'),trk=document.getElementById('trk'),fill=document.getElementById('fill'),knob=document.getElementById('knob');
+let cur=-2,lastW=null;
+const find=t=>{let lo=0,hi=TL.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(TL[m][1]<=t){r=m;lo=m+1}else hi=m-1}return r};
+const center=i=>{const el=els[Math.max(0,i)];if(!el)return;list.style.transform='translateY('+(kv.clientHeight/2-(el.offsetTop+el.offsetHeight/2))+'px)'};
+const fullBtns=[...document.querySelectorAll('.ll')];
+const upd=()=>{const t=aud.currentTime;let i=find(t);const sing=i>=0&&t<TL[i][2];const focus=sing?i:Math.min(i+1,TL.length-1);
+if(focus!==cur||sing!==(cur>=0&&els[cur]&&els[cur].classList.contains('cur'))){els.forEach((e,j)=>{e.classList.toggle('cur',sing&&j===i);e.classList.toggle('nx',j>focus&&j<=focus+2||(!sing&&j===focus))});
+if(cur>=0&&words[cur])words[cur].ws.forEach(w=>w.style.setProperty('--p',0));
+if(sing&&i>0&&words[i-1])words[i-1].ws.forEach(w=>w.style.setProperty('--p',1));
+cur=focus;center(focus);const k=TL[focus][0];
+parte.querySelector('span').textContent=sing?NOME[k[0]]:(aud.paused&&t<1?'Aperte o play':'A seguir: '+NOME[k[0]]);parte.classList.toggle('on',sing&&!aud.paused);
+fullBtns.forEach(b=>b.classList.toggle('cur',sing&&b.dataset.k===TL[i][0]))}
+if(sing){const W=words[i],e=TL[i],pr=Math.min(1,(t-e[1])/Math.max(.6,(e[2]-e[1])*.9))*W.tot;let on=null;
+W.ws.forEach((w,j)=>{const a=W.c[j],l=w.textContent.length+1,v=Math.max(0,Math.min(1,(pr-a)/l));w.style.setProperty('--p',v.toFixed(3));if(v>0&&v<1)on=w});
+if(on!==lastW){if(lastW)lastW.classList.remove('on');if(on)on.classList.add('on');lastW=on}}
+const f=Math.min(1,t/(aud.duration||DUR));fill.style.width=f*100+'%';knob.style.left=f*100+'%';ta.textContent=fm(t);trk.setAttribute('aria-valuenow',t|0)};
+let ac,an,fb;const lvl={v:0};
+const st=on=>{pl.classList.toggle('on',on);ico.setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');bt.setAttribute('aria-label',on?'Pausar o samba-enredo':'Tocar o samba-enredo');cur=-2;upd()};
+bt.addEventListener('click',()=>{if(aud.paused){if(!ac&&new URL(aud.currentSrc||aud.src,location.href).origin===location.origin){try{ac=new (window.AudioContext||window.webkitAudioContext)();const sr=ac.createMediaElementSource(aud);an=ac.createAnalyser();an.fftSize=256;fb=new Uint8Array(an.frequencyBinCount);sr.connect(an);an.connect(ac.destination)}catch(e){an=null}}if(ac&&ac.state==='suspended')ac.resume();aud.play().catch(()=>{})}else aud.pause()});
 aud.addEventListener('play',()=>st(true));aud.addEventListener('pause',()=>st(false));aud.addEventListener('ended',()=>st(false));
-aud.addEventListener('loadedmetadata',()=>{td.textContent=fm(aud.duration)});
-aud.addEventListener('timeupdate',()=>{if(aud.duration){pr.value=aud.currentTime/aud.duration*1000;ta.textContent=fm(aud.currentTime)}});
-pr.addEventListener('input',()=>{if(aud.duration)aud.currentTime=pr.value/1000*aud.duration})}
+aud.addEventListener('loadedmetadata',()=>{td.textContent=fm(aud.duration)});aud.addEventListener('seeked',()=>{cur=-2;upd()});aud.addEventListener('timeupdate',upd);
+const seekTo=t=>{aud.currentTime=Math.max(0,Math.min((aud.duration||DUR)-.1,t));cur=-2;upd()};
+const fromX=x=>{const r=trk.getBoundingClientRect();return (x-r.left)/r.width*(aud.duration||DUR)};
+let drag=false;trk.addEventListener('pointerdown',e=>{drag=true;trk.setPointerCapture(e.pointerId);seekTo(fromX(e.clientX))});
+trk.addEventListener('pointermove',e=>{if(drag)seekTo(fromX(e.clientX))});trk.addEventListener('pointerup',()=>{drag=false});
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){seekTo(aud.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){seekTo(aud.currentTime-5);e.preventDefault()}});
+list.addEventListener('click',e=>{const p=e.target.closest('.kl');if(p)seekTo(TL[+p.dataset.i][1]-.15)});
+document.querySelector('.full').addEventListener('click',e=>{const b=e.target.closest('.ll');if(!b)return;const k=b.dataset.k,t=aud.currentTime;let j=TL.findIndex(x=>x[0]===k&&x[1]>t);if(j<0)j=TL.findIndex(x=>x[0]===k);seekTo(TL[j][1]-.15);if(aud.paused)bt.click()});
+new ResizeObserver(()=>{const c=cur;cur=-2;upd()}).observe(kv);
+const loopK=()=>{requestAnimationFrame(loopK);if(!aud.paused)upd();if(an&&!aud.paused){an.getByteFrequencyData(fb);let s=0;for(let i=1;i<24;i++)s+=fb[i];lvl.v+=(s/23/255-lvl.v)*.25}else lvl.v*=.95};loopK();upd();
+const rc=document.getElementById('rio');if(rc){const x=rc.getContext('2d');let W=0,H=0,vis=false;
+const rr=()=>{const d=Math.min(devicePixelRatio,2);W=rc.clientWidth;H=rc.clientHeight;rc.width=W*d;rc.height=H*d;x.setTransform(d,0,0,d,0,0)};new ResizeObserver(rr).observe(rc);rr();
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(rc);
+const ff=[...Array(innerWidth<700?28:55)].map(()=>({x:Math.random(),y:.15+Math.random()*.75,s:.4+Math.random()*1.2,f:1+Math.random()*3,ph:Math.random()*7,r:1.2+Math.random()*1.8,g:Math.random()<.7}));
+const t0=performance.now();
+const dr=now=>{requestAnimationFrame(dr);if(!vis)return;const t=(now-t0)/1000*(reduz?.15:1),L=lvl.v;x.clearRect(0,0,W,H);
+const mo=x.createRadialGradient(W*.84,H*.12,0,W*.84,H*.12,140+L*90);mo.addColorStop(0,'rgba(255,244,210,'+(.22+L*.25)+')');mo.addColorStop(1,'rgba(255,244,210,0)');x.fillStyle=mo;x.fillRect(0,0,W,H*.6);
+x.fillStyle='rgba(255,248,225,.85)';x.beginPath();x.arc(W*.84,H*.12,16,0,7);x.fill();
+for(let k=0;k<2;k++){const mx=((t*(12+k*7))%(W+600))-300;const g=x.createRadialGradient(mx,H*(.55+k*.12),0,mx,H*(.55+k*.12),320);g.addColorStop(0,'rgba(190,230,215,'+(.05+L*.05)+')');g.addColorStop(1,'rgba(190,230,215,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+for(let k=0;k<4;k++){x.beginPath();const y0=H*(.8+k*.05),am=(6+L*26)*(1-k*.18);for(let px=0;px<=W;px+=6){const y=y0+Math.sin(px*.009-t*(1+k*.35)+k*1.7)*am+Math.sin(px*.021+t*.7)*am*.35;px?x.lineTo(px,y):x.moveTo(px,y)}x.strokeStyle='rgba(127,214,194,'+(.1+k*.05+L*.15)+')';x.lineWidth=1.5;x.stroke()}
+x.globalCompositeOperation='lighter';
+for(const p of ff){p.x+=.00012*p.s*(reduz?.15:1);if(p.x>1.02)p.x=-.02;const px=p.x*W,py=(p.y+Math.sin(t*.5*p.s+p.ph)*.03)*H,a=(.25+.75*Math.abs(Math.sin(t*p.f*.6+p.ph)))*(.45+L*1.2),col=p.g?'255,214,90':'170,255,200';
+const g=x.createRadialGradient(px,py,0,px,py,p.r*5);g.addColorStop(0,'rgba('+col+','+Math.min(1,a)+')');g.addColorStop(1,'rgba('+col+',0)');x.fillStyle=g;x.fillRect(px-p.r*5,py-p.r*5,p.r*10,p.r*10)}
+x.globalCompositeOperation='source-over'};requestAnimationFrame(dr)}}
+
 
 
 const bb=document.getElementById('bgBairro');if(bb&&!reduz){const par=()=>{const r=bb.parentElement.getBoundingClientRect();bb.style.transform='translateY('+(r.top*-.12)+'px)'};addEventListener('scroll',par,{passive:true});par()}
